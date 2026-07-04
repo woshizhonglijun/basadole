@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>巴萨多勒官网</title>
+  <style>
+    :root {
+      --bg-dark: #1a0404;
+      --bg-medium: #200808;
+      --bg-card: #2a0a0a;
+      --bg-surface: #ede4d8;
+      --bg-surface-hover: #f5ede2;
+      --text-dark: #2a1515;
+      --text-medium: #3a2020;
+      --text-light: #5c3535;
+      --text-on-dark: #e8dcc8;
+      --text-on-dark-muted: #c4b89a;
+      --accent: #8b0000;
+      --accent-bright: #a52a2a;
+      --border-dark: #4a1010;
+      --border-medium: #6b1a1a;
+      --border-light: #c4a882;
+      --gold: #b8963c;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+      --font-heading: 'Georgia', 'Noto Serif SC', 'STSong', 'SimSun', serif;
+      --font-body: 'Georgia', 'Noto Serif SC', 'STSong', 'SimSun', serif;
+      --left-panel-width: 185px;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family: var(--font-body); background-color: var(--bg-dark); color: var(--text-dark);
+      line-height:1.7; min-height:100vh;
+      background-image: radial-gradient(ellipse at 20% 10%, rgba(139,0,0,0.08), transparent 60%),
+                        radial-gradient(ellipse at 80% 30%, rgba(139,0,0,0.06), transparent 55%);
+      background-attachment: fixed;
+      transition: margin-left var(--transition);
+    }
+
+    @media (min-width: 769px) {
+      body { margin-left: var(--left-panel-width); }
+    }
+
+    .left-panel {
+      position: fixed; left:0; top:0; height:100%; width: var(--left-panel-width);
+      background: linear-gradient(180deg, #160202, #200505);
+      border-right: 2px solid var(--border-medium); z-index: 1100;
+      display: flex; flex-direction: column; align-items: center;
+      box-shadow: 4px 0 18px rgba(0,0,0,0.5);
+      transform: translateX(-100%);
+      transition: transform var(--transition);
+    }
+    @media (min-width: 769px) {
+      .left-panel { transform: translateX(0); }
+    }
+    body.panel-expanded .left-panel { transform: translateX(0); }
+
+    .left-panel .panel-toggle {
+      position: absolute; right: -40px; top: 50%; transform: translateY(-50%);
+      width: 40px; height: 60px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: #e8dcc8; font-size: 1.4rem;
+      background: rgba(139,0,0,0.7); border: 1px solid var(--border-medium);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      transition: var(--transition); z-index: 1101;
+    }
+    @media (min-width: 769px) {
+      .left-panel .panel-toggle { display: none; }
+    }
+
+    .left-panel .panel-content {
+      flex:1; display:flex; flex-direction:column; align-items:center; padding: 20px 10px; gap:20px;
+      width:100%; overflow-y:auto;
+    }
+
+    .left-panel .qq-group {
+      display:flex; flex-direction:column; align-items:center; gap:4px; color:#e8dcc8;
+      background:rgba(139,0,0,0.35); padding:12px; border-radius:var(--radius-md);
+      border:1px solid #a52a2a; width:100%; text-align:center;
+    }
+    .left-panel .qq-label { font-weight:bold; font-size:0.85rem; }
+    .left-panel .qq-number { font-size:1.1rem; color:#d4b85c; font-weight:bold; }
+
+    .left-panel .lang-switcher { display:flex; flex-direction:column; align-items:stretch; gap:6px; width:100%; }
+    .left-panel .lang-btn {
+      background:transparent; border:1px solid transparent; color:#c4b89a; font-family:var(--font-heading);
+      font-size:0.85rem; padding:10px 8px; border-radius:var(--radius-sm); cursor:pointer;
+      transition:var(--transition); text-align:center; background:rgba(255,255,255,0.02);
+    }
+    .left-panel .lang-btn:hover { background:rgba(139,0,0,0.5); color:#fff; border-color:#a52a2a; }
+    .left-panel .lang-btn.active { background:var(--accent); color:#fff; border-color:var(--accent-bright); font-weight:bold; }
+
+    .top-bar {
+      position:sticky; top:0; z-index:1000; background:linear-gradient(180deg, #1a0404, #200808);
+      border-bottom:2px solid var(--border-medium); padding:0 20px; display:flex; align-items:center;
+      justify-content:space-between; height:60px; box-shadow:var(--shadow-md); backdrop-filter:blur(8px);
+    }
+    .top-bar .logo-area { display:flex; align-items:center; gap:10px; cursor:pointer; }
+    .top-bar .logo-icon {
+      width:38px; height:38px; border-radius:50%; background:radial-gradient(circle at 40% 35%, #a52a2a, #4a0000);
+      border:2px solid #8b0000; display:flex; align-items:center; justify-content:center; font-size:18px;
+      color:#e8dcc8; box-shadow:0 0 16px rgba(139,0,0,0.5);
+    }
+    .top-bar .site-title { font-size:1.3rem; font-weight:bold; color:#e8dcc8; letter-spacing:0.04em; }
+    .top-bar .nav-actions { display:flex; align-items:center; gap:12px; }
+    .top-bar .hot-badge {
+      background:var(--accent); color:#e8dcc8; padding:6px 14px; border-radius:20px; font-size:0.8rem;
+      border:1px solid var(--accent-bright); text-decoration:none; cursor:pointer;
+    }
+
+    .main-container { display:flex; max-width:1200px; margin:0 auto; padding:20px 16px 40px; gap:20px; }
+    .content-area { flex:1; min-width:0; display:flex; flex-direction:column; gap:24px; }
+    .sidebar { width:240px; flex-shrink:0; position:sticky; top:80px; align-self:flex-start; max-height:calc(100vh - 100px); }
+
+    .intro-card { background:linear-gradient(135deg, #f8f3eb, #ede4d8, #f2e8da); border:1px solid #c4a882; padding:24px 20px; border-radius:var(--radius-lg); }
+    .intro-card .intro-title { font-size:1.4rem; color:var(--accent); margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+    .intro-card .intro-text { color:var(--text-medium); font-size:0.9rem; line-height:1.8; }
+
+    .section-header { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+    .section-header h2 { font-size:1.2rem; color:var(--accent); border-bottom:2px solid #c4a882; padding-bottom:4px; }
+    .hot-docs-grid, .docs-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:14px; }
+
+    .doc-card {
+      background:var(--bg-surface); border-radius:var(--radius-md); border:1px solid #d5c4a1;
+      padding:14px; cursor:pointer; transition:var(--transition); box-shadow:var(--shadow-sm);
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .doc-card:hover { border-color:var(--accent-bright); transform:translateY(-2px); background:var(--bg-surface-hover); }
+    .doc-card.hot-card { border-left:3px solid #b8963c; background:linear-gradient(135deg, #fdf8f0, #f5ede2); }
+    .doc-card.hot-card::after { content:'🔥'; position:absolute; top:8px; right:10px; font-size:0.9rem; }
+    .doc-card .doc-card-image-placeholder { width:100%; height:110px; border-radius:var(--radius-sm); background:linear-gradient(135deg, #e8dcc8, #d5c4a1); display:flex; align-items:center; justify-content:center; font-size:2.2rem; color:#b8963c; overflow:hidden; }
+    .doc-card .doc-card-image-placeholder img { width:100%; height:100%; object-fit:contain; background:#f5ede2; }
+    .doc-card .doc-card-title { font-size:1rem; color:#2a1515; font-weight:bold; }
+    .doc-card .doc-card-summary { font-size:0.8rem; color:#5c3535; flex:1; }
+    .doc-card .doc-card-tags { display:flex; flex-wrap:wrap; gap:4px; }
+    .doc-card .tag-pill { font-size:0.65rem; background:#ede4d8; color:#6b4a3a; padding:2px 8px; border-radius:10px; border:1px solid #c4a882; }
+
+    .category-section { scroll-margin-top:80px; }
+    .cat-title-bar { display:flex; align-items:center; gap:10px; padding:12px 16px; background:linear-gradient(135deg, #2a0a0a, #1a0404); border-radius:var(--radius-md); border-left:4px solid var(--accent); margin-bottom:14px; color:#e8dcc8; font-size:1.1rem; }
+    .sidebar-nav { background:var(--bg-card); border-radius:var(--radius-lg); border:1px solid var(--border-dark); padding:14px; }
+    .sidebar-nav .sidebar-title { font-size:0.85rem; color:#c4b89a; text-align:center; border-bottom:1px solid var(--border-dark); padding-bottom:8px; margin-bottom:12px; }
+    .sidebar-nav .nav-link { display:flex; align-items:center; gap:8px; padding:10px 12px; color:#e8dcc8; text-decoration:none; font-size:0.85rem; border:1px solid transparent; margin-bottom:4px; border-radius:var(--radius-sm); }
+    .sidebar-nav .nav-link:hover { background:rgba(139,0,0,0.3); border-color:var(--border-medium); }
+    .sidebar-nav .back-to-top { display:block; text-align:center; margin-top:10px; padding:8px; color:#c4b89a; font-size:0.75rem; border-top:1px solid var(--border-dark); cursor:pointer; }
+
+    #docDetailView { display:none; max-width:800px; margin:30px auto; padding:24px; background:var(--bg-surface); border-radius:var(--radius-lg); border:1px solid var(--border-light); }
+    body.doc-view #docDetailView { display:block; }
+    body.doc-view .top-bar { display:none; }
+    body.doc-view .main-container { display:none; }
+    body.doc-view .site-footer { display:none; }
+    .doc-detail-image { width:100%; height:auto; object-fit:contain; border-radius:var(--radius-md); margin-bottom:16px; background:#f5ede2; }
+    .doc-detail-category { display:inline-block; padding:4px 12px; border-radius:14px; font-size:0.75rem; margin-bottom:10px; }
+    .doc-detail-title { font-size:1.8rem; color:var(--accent); margin-bottom:8px; }
+    .doc-detail-summary { font-size:0.95rem; color:#5c3535; margin-bottom:16px; padding:10px 14px; background:#fdf8f0; border-left:4px solid #b8963c; }
+    .doc-detail-content { font-size:0.95rem; color:#3a2020; line-height:1.9; white-space:pre-line; }
+    .doc-detail-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:20px; padding-top:14px; border-top:1px solid #d5c4a1; }
+    .doc-detail-tags .tag-pill { font-size:0.75rem; background:#ede4d8; color:#6b4a3a; padding:4px 12px; border-radius:12px; }
+    .back-link { display:inline-block; margin-bottom:16px; color:var(--accent); font-weight:bold; cursor:pointer; text-decoration:none; }
+    .back-link:hover { text-decoration:underline; }
+    .site-footer { text-align:center; padding:20px; color:#6b4a3a; font-size:0.7rem; border-top:1px solid var(--border-dark); background:#1a0404; margin-top:20px; }
+
+    @media (max-width: 768px) {
+      body { margin-left:0 !important; }
+      .left-panel { width: 240px; transform: translateX(-100%); }
+      body.panel-expanded .left-panel { transform: translateX(0); }
+      .left-panel .panel-toggle { right: -44px; width: 44px; }
+      .top-bar { height: 52px; padding: 0 12px; }
+      .top-bar .logo-icon { width: 32px; height: 32px; font-size: 16px; }
+      .top-bar .site-title { font-size: 1.1rem; }
+      .main-container { flex-direction: column; padding: 12px 8px 60px; }
+      .sidebar { position: static; width: 100%; max-height: none; }
+      .sidebar-nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; }
+      .sidebar-nav .sidebar-title { width: 100%; margin-bottom: 6px; }
+      .sidebar-nav .nav-link { flex: 1 1 auto; justify-content: center; margin-bottom: 0; font-size: 0.8rem; padding: 8px; }
+      .hot-docs-grid, .docs-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .doc-card { padding: 10px; gap: 4px; }
+      .doc-card .doc-card-image-placeholder { height: 90px; }
+      .intro-card { padding: 18px 14px; }
+      #docDetailView { padding: 16px; margin: 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .hot-docs-grid, .docs-grid { grid-template-columns: 1fr; }
+      .doc-card .doc-card-image-placeholder { height: 80px; }
+    }
+  </style>
+</head>
+<body class="">
+  <div class="left-panel" id="leftPanel">
+    <button class="panel-toggle" id="panelToggle" aria-label="菜单">☰</button>
+    <div class="panel-content">
+      <div class="qq-group">
+        <span class="qq-label" data-i18n="qqGroupLabel">巴萨多勒交流群(中文分部)</span>
+        <span class="qq-number">1042323247</span>
+      </div>
+      <div class="lang-switcher" id="langSwitcher"></div>
+    </div>
+  </div>
+
+  <header class="top-bar">
+    <div class="logo-area" onclick="scrollToTop()"><div class="logo-icon">⟡</div><span class="site-title" data-i18n="siteTitle">巴萨多勒官网</span></div>
+    <div class="nav-actions"><a href="#hot-docs" class="hot-badge" data-i18n="hotBadge">🔥 热门文档</a></div>
+  </header>
+
+  <div class="main-container" id="mainLayout">
+    <main class="content-area">
+      <section class="intro-card" id="intro">
+        <div class="intro-title"><span>🌌</span> <span data-i18n="introTitle">关于巴萨多勒</span></div>
+        <div class="intro-text" data-i18n="introText" data-i18n-html="true"></div>
+      </section>
+      <section id="hot-docs"><div class="section-header"><span>🔥</span><h2 data-i18n="hotSectionTitle">热门文档</h2><span class="count" id="hotCount">0</span></div><div class="hot-docs-grid" id="hotDocsGrid"></div></section>
+      <section class="category-section" id="section-creatures"><div class="cat-title-bar"><span>🦎</span><span data-i18n="categoryCreatures">生物</span><span class="cat-doc-count" id="creaturesCount">0</span></div><div class="docs-grid" id="creaturesGrid"></div></section>
+      <section class="category-section" id="section-plants"><div class="cat-title-bar"><span>🌿</span><span data-i18n="categoryPlants">植物</span><span class="cat-doc-count" id="plantsCount">0</span></div><div class="docs-grid" id="plantsGrid"></div></section>
+      <section class="category-section" id="section-foods"><div class="cat-title-bar"><span>🍎</span><span data-i18n="categoryFoods">食物</span><span class="cat-doc-count" id="foodsCount">0</span></div><div class="docs-grid" id="foodsGrid"></div></section>
+      <section class="category-section" id="section-medicines"><div class="cat-title-bar"><span>💊</span><span data-i18n="categoryMedicines">药物</span><span class="cat-doc-count" id="medicinesCount">0</span></div><div class="docs-grid" id="medicinesGrid"></div></section>
+    </main>
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
+        <div class="sidebar-title" data-i18n="navTitle">📂 文档分类</div>
+        <a href="#section-creatures" class="nav-link"><span>🦎</span> <span data-i18n="categoryCreatures">生物</span></a>
+        <a href="#section-plants" class="nav-link"><span>🌿</span> <span data-i18n="categoryPlants">植物</span></a>
+        <a href="#section-foods" class="nav-link"><span>🍎</span> <span data-i18n="categoryFoods">食物</span></a>
+        <a href="#section-medicines" class="nav-link"><span>💊</span> <span data-i18n="categoryMedicines">药物</span></a>
+        <a href="#intro" class="back-to-top" data-i18n="backToTop">⬆ 返回顶部介绍</a>
+      </nav>
+    </aside>
+  </div>
+
+  <div id="docDetailView">
+    <a class="back-link" id="backToListLink" href="#">← <span data-i18n="backToDocs">返回文档列表</span></a>
+    <img id="docDetailImage" class="doc-detail-image" style="display:none;" alt="">
+    <span id="docDetailCategory" class="doc-detail-category"></span>
+    <h1 id="docDetailTitle" class="doc-detail-title"></h1>
+    <p id="docDetailSummary" class="doc-detail-summary"></p>
+    <div id="docDetailContent" class="doc-detail-content"></div>
+    <div id="docDetailTags" class="doc-detail-tags"></div>
+  </div>
+
+  <footer class="site-footer"><p data-i18n="footerText">巴萨多勒官网</p></footer>
+
+  <script>
+    (function() {
+      const IMAGE_FOLDER = 'images/basadole/';
+      let currentLang = 'zh';
+      let panelExpanded = false;
+
+      const i18n = {
+        zh: { siteTitle:'巴萨多勒官网', hotBadge:'🔥 热门文档', introTitle:'关于巴萨多勒', hotSectionTitle:'热门文档', categoryCreatures:'生物', categoryPlants:'植物', categoryFoods:'食物', categoryMedicines:'药物', navTitle:'📂 文档分类', backToTop:'⬆ 返回顶部介绍', placeholderText:'✨ 暂无文档，请添加', footerText:'巴萨多勒官网', docCountUnit:'份文档', qqGroupLabel:'巴萨多勒交流群(中文分部)', backToDocs:'返回文档列表', introText:'<p>巴萨多勒——一个与地球平行的神秘宇宙。这里的生物形态与地球迥然不同，植物拥有超乎想象的特性，食物蕴含着异界的能量，而药物更是具备地球医学难以解释的奇效。</p><p style="margin-top:10px;">地球的人类会穿越到这片奇异之地，他们携带着装备与物资，在巴萨多勒的荒野中探索求生。有趣的是，巴萨多勒还会出现来自地球的建筑碎片——半栋写字楼、断裂的桥梁、不完整的街道……它们仿佛被某种力量撕裂后投射到了这个世界，成为穿越者们最熟悉的陌生地标。</p><p style="margin-top:10px; font-size:0.85rem; color:#6b4a3a;">📖 本档案库收录了巴萨多勒已知的各类文档资料，供穿越者与研究者参考。</p>' },
+        en: { siteTitle:'Basadole Official', hotBadge:'🔥 Hot Docs', introTitle:'About Basadole', hotSectionTitle:'Hot Documents', categoryCreatures:'Creatures', categoryPlants:'Plants', categoryFoods:'Foods', categoryMedicines:'Medicines', navTitle:'📂 Categories', backToTop:'⬆ Back to Top', placeholderText:'✨ No documents yet', footerText:'Basadole Official', docCountUnit:'docs', qqGroupLabel:'Basadole Exchange (CN)', backToDocs:'Back to documents', introText:'<p>Basadole — a mysterious parallel universe. Creatures differ vastly, plants possess unimaginable traits, foods contain otherworldly energies, and medicines exhibit effects hard to explain.</p><p style="margin-top:10px;">Humans from Earth traverse into this strange land, carrying equipment and supplies. Architectural fragments from Earth also appear — half buildings, broken bridges...</p><p style="margin-top:10px; font-size:0.85rem; color:#6b4a3a;">📖 This archive collects known documents from Basadole.</p>' },
+        de: { siteTitle:'Basadole Offiziell', hotBadge:'🔥 Beliebte Dok', introTitle:'Über Basadole', hotSectionTitle:'Beliebte Dokumente', categoryCreatures:'Kreaturen', categoryPlants:'Pflanzen', categoryFoods:'Nahrung', categoryMedicines:'Medikamente', navTitle:'📂 Kategorien', backToTop:'⬆ Nach oben', placeholderText:'✨ Noch keine Dokumente', footerText:'Basadole Offiziell', docCountUnit:'Dokumente', qqGroupLabel:'Basadole Gruppe (CN)', backToDocs:'Zurück zu den Dokumenten', introText:'<p>Basadole — ein geheimnisvolles Paralleluniversum. Kreaturen unterscheiden sich stark, Pflanzen besitzen unvorstellbare Eigenschaften.</p><p style="margin-top:10px;">Menschen von der Erde reisen in dieses seltsame Land. Architektonische Fragmente der Erde erscheinen.</p>' },
+        ja: { siteTitle:'バサドール公式', hotBadge:'🔥 人気文書', introTitle:'バサドールについて', hotSectionTitle:'人気文書', categoryCreatures:'生物', categoryPlants:'植物', categoryFoods:'食物', categoryMedicines:'薬物', navTitle:'📂 分類', backToTop:'⬆ トップへ戻る', placeholderText:'✨ まだ文書がありません', footerText:'バサドール公式', docCountUnit:'件', qqGroupLabel:'バサドール交流群(中国支部)', backToDocs:'文書一覧に戻る', introText:'<p>バサドール——地球と平行する神秘の宇宙。ここの生物は地球とは全く異なり、植物は想像を超える特性を持ちます。</p><p style="margin-top:10px;">地球の人間はこの奇妙な地へと穿越し、装備や物資を携えて探索します。</p>' },
+        fr: { siteTitle:'Basadole Officiel', hotBadge:'🔥 Docs Populaires', introTitle:'À propos de Basadole', hotSectionTitle:'Documents Populaires', categoryCreatures:'Créatures', categoryPlants:'Plantes', categoryFoods:'Nourriture', categoryMedicines:'Médicaments', navTitle:'📂 Catégories', backToTop:'⬆ Retour en haut', placeholderText:'✨ Aucun document', footerText:'Basadole Officiel', docCountUnit:'documents', qqGroupLabel:'Groupe Basadole (CN)', backToDocs:'Retour aux documents', introText:'<p>Basadole — un univers parallèle mystérieux. Les créatures y sont différentes, les plantes ont des propriétés inimaginables.</p><p style="margin-top:10px;">Les humains traversent vers cette contrée avec équipement. Des fragments architecturaux terrestres apparaissent.</p>' },
+        ar: { siteTitle:'أرشيف باسادول', hotBadge:'🔥 المستندات الشائعة', introTitle:'حول باسادول', hotSectionTitle:'المستندات الشائعة', categoryCreatures:'مخلوقات', categoryPlants:'نباتات', categoryFoods:'أطعمة', categoryMedicines:'أدوية', navTitle:'📂 الفئات', backToTop:'⬆ العودة للأعلى', placeholderText:'✨ لا توجد مستندات بعد', footerText:'أرشيف باسادول', docCountUnit:'مستند', qqGroupLabel:'مجموعة باسادول (CN)', backToDocs:'العودة إلى المستندات', introText:'<p>باسادول — كون موازٍ غامض. المخلوقات مختلفة تمامًا، والنباتات تمتلك خصائص لا يمكن تصورها.</p>' },
+        ru: { siteTitle:'Архив Басадоле', hotBadge:'🔥 Популярные', introTitle:'О Басадоле', hotSectionTitle:'Популярные документы', categoryCreatures:'Существа', categoryPlants:'Растения', categoryFoods:'Еда', categoryMedicines:'Лекарства', navTitle:'📂 Категории', backToTop:'⬆ Наверх', placeholderText:'✨ Пока нет документов', footerText:'Архив Басадоле', docCountUnit:'док.', qqGroupLabel:'Группа Басадоле (CN)', backToDocs:'Вернуться к документам', introText:'<p>Басадоле — загадочная параллельная вселенная. Существа сильно отличаются, растения обладают невероятными свойствами.</p>' },
+        es: { siteTitle:'Archivo de Basadole', hotBadge:'🔥 Populares', introTitle:'Acerca de Basadole', hotSectionTitle:'Documentos Populares', categoryCreatures:'Criaturas', categoryPlants:'Plantas', categoryFoods:'Alimentos', categoryMedicines:'Medicinas', navTitle:'📂 Categorías', backToTop:'⬆ Volver arriba', placeholderText:'✨ Sin documentos aún', footerText:'Archivo de Basadole', docCountUnit:'docs', qqGroupLabel:'Grupo Basadole (CN)', backToDocs:'Volver a documentos', introText:'<p>Basadole — un universo paralelo misterioso. Las criaturas son muy diferentes, las plantas tienen propiedades inimaginables.</p>' },
+        it: { siteTitle:'Archivio di Basadole', hotBadge:'🔥 Popolari', introTitle:'Informazioni su Basadole', hotSectionTitle:'Documenti Popolari', categoryCreatures:'Creature', categoryPlants:'Piante', categoryFoods:'Cibi', categoryMedicines:'Medicinali', navTitle:'📂 Categorie', backToTop:'⬆ Torna su', placeholderText:'✨ Nessun documento', footerText:'Archivio di Basadole', docCountUnit:'doc', qqGroupLabel:'Gruppo Basadole (CN)', backToDocs:'Torna ai documenti', introText:'<p>Basadole — un misterioso universo parallelo. Le creature sono molto diverse, le piante hanno proprietà inimmaginabili.</p>' },
+        ca: { siteTitle:'Arxiu de Basadole', hotBadge:'🔥 Populars', introTitle:'Sobre Basadole', hotSectionTitle:'Documents Populars', categoryCreatures:'Criatures', categoryPlants:'Plantes', categoryFoods:'Aliments', categoryMedicines:'Medicaments', navTitle:'📂 Categories', backToTop:'⬆ Tornar amunt', placeholderText:'✨ Sense documents', footerText:'Arxiu de Basadole', docCountUnit:'docs', qqGroupLabel:'Grup Basadole (CN)', backToDocs:'Tornar als documents', introText:'<p>Basadole — un univers paral·lel misteriós. Les criatures són molt diferents, les plantes tenen propietats inimaginables.</p>' }
+      };
+
+      const languages = [
+        { code:'zh', name:'中文' }, { code:'en', name:'English' }, { code:'de', name:'Deutsch' },
+        { code:'ja', name:'日本語' }, { code:'fr', name:'Français' }, { code:'ar', name:'العربية' },
+        { code:'ru', name:'Русский' }, { code:'es', name:'Español' }, { code:'it', name:'Italiano' }, { code:'ca', name:'Català' }
+      ];
+      const langMap = { zh:'zh-CN', en:'en', de:'de', ja:'ja', fr:'fr', ar:'ar', ru:'ru', es:'es', it:'it', ca:'en' };
+
+      const documents = [
+        { id:'demo-creature', category:'creatures', image:'', title_zh:'暗影鬣蜥', summary_zh:'能在阴影中隐身的大型爬行生物。', content_zh:'暗影鬣蜥体长可达2.5米，皮肤具有光学隐身能力。\n\n主要在夜间活动，对金属物品异常感兴趣。\n⚠️ 携带强光源可驱赶。', tags_zh:['爬行类','夜行','危险'] }
+      ];
+      const hotDocIds = [];
+
+      const categoryConfig = {
+        creatures: { nameKey:'categoryCreatures', emoji:'🦎', gridId:'creaturesGrid', countId:'creaturesCount', tagClass:'tag-creatures', placeholderEmoji:'🦎' },
+        plants: { nameKey:'categoryPlants', emoji:'🌿', gridId:'plantsGrid', countId:'plantsCount', tagClass:'tag-plants', placeholderEmoji:'🌿' },
+        foods: { nameKey:'categoryFoods', emoji:'🍎', gridId:'foodsGrid', countId:'foodsCount', tagClass:'tag-foods', placeholderEmoji:'🍎' },
+        medicines: { nameKey:'categoryMedicines', emoji:'💊', gridId:'medicinesGrid', countId:'medicinesCount', tagClass:'tag-medicines', placeholderEmoji:'💊' }
+      };
+
+      function getDocField(doc, field) {
+        const key = `${field}_${currentLang}`;
+        if (doc[key] && doc[key].trim) return doc[key];
+        if (doc[`${field}_zh`]) return doc[`${field}_zh`];
+        return doc[field] || '';
+      }
+      function getDocTags(doc) {
+        const key = `tags_${currentLang}`;
+        if (doc[key] && Array.isArray(doc[key])) return doc[key];
+        if (doc.tags_zh) return doc.tags_zh;
+        if (doc.tags) return doc.tags;
+        return [];
+      }
+      async function translateText(text, targetLang) {
+        if (!text || targetLang === 'zh') return text;
+        const targetCode = langMap[targetLang] || 'en';
+        try {
+          const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=zh-CN|${targetCode}`);
+          const data = await res.json();
+          return data.responseData?.translatedText || text;
+        } catch { return text; }
+      }
+      async function translateDocFields(doc) {
+        for (const f of ['title','summary','content']) {
+          const key = `${f}_${currentLang}`;
+          if (!doc[key] || !doc[key].trim()) {
+            const src = doc[`${f}_zh`] || '';
+            if (src) doc[key] = await translateText(src, currentLang);
+          }
+        }
+        const tagsKey = `tags_${currentLang}`;
+        if (!doc[tagsKey]) {
+          const srcTags = doc.tags_zh || doc.tags || [];
+          if (srcTags.length) {
+            doc[tagsKey] = await Promise.all(srcTags.map(t => translateText(t, currentLang)));
+          }
+        }
+      }
+      function getDocsByCategory(cat) { return documents.filter(d => d.category === cat); }
+      function getHotDocs() { return documents.filter(d => hotDocIds.includes(d.id)); }
+
+      function createDocCard(doc, showCat) {
+        const cfg = categoryConfig[doc.category];
+        const card = document.createElement('div');
+        card.className = 'doc-card' + (hotDocIds.includes(doc.id) ? ' hot-card' : '');
+        card.onclick = () => window.open(`?doc=${doc.id}&lang=${currentLang}`, '_blank');
+        card.title = getDocField(doc, 'title');
+        const imgDiv = document.createElement('div');
+        imgDiv.className = 'doc-card-image-placeholder';
+        if (doc.image) {
+          const img = document.createElement('img'); img.src = IMAGE_FOLDER + doc.image; img.alt = getDocField(doc, 'title');
+          img.onerror = () => imgDiv.innerHTML = `<span style="font-size:2.5rem">${cfg.placeholderEmoji}</span>`;
+          imgDiv.appendChild(img);
+        } else imgDiv.innerHTML = `<span style="font-size:2.5rem">${cfg.placeholderEmoji}</span>`;
+        card.appendChild(imgDiv);
+        if (showCat) {
+          const lbl = document.createElement('div'); lbl.style.cssText = 'font-size:0.7rem;color:#8b6d5c;';
+          lbl.textContent = i18n[currentLang][cfg.nameKey]; card.appendChild(lbl);
+        }
+        const titleEl = document.createElement('div'); titleEl.className = 'doc-card-title'; titleEl.textContent = getDocField(doc, 'title'); card.appendChild(titleEl);
+        const sum = document.createElement('div'); sum.className = 'doc-card-summary'; sum.textContent = getDocField(doc, 'summary'); card.appendChild(sum);
+        const tags = getDocTags(doc);
+        if (tags.length) {
+          const tagsDiv = document.createElement('div'); tagsDiv.className = 'doc-card-tags';
+          tags.forEach(t => { const s = document.createElement('span'); s.className='tag-pill'; s.textContent='#'+t; tagsDiv.appendChild(s); });
+          card.appendChild(tagsDiv);
+        }
+        return card;
+      }
+      function renderAllDocs() {
+        const hotGrid = document.getElementById('hotDocsGrid');
+        const hotDocs = getHotDocs();
+        hotGrid.innerHTML = hotDocs.length ? '' : `<div style="grid-column:1/-1;text-align:center;padding:20px;color:#8b6d5c;background:#f9f4ea;border-radius:12px;">${i18n[currentLang].placeholderText}</div>`;
+        hotDocs.forEach(d => hotGrid.appendChild(createDocCard(d, true)));
+        document.getElementById('hotCount').textContent = hotDocs.length;
+        for (const [k, cfg] of Object.entries(categoryConfig)) {
+          const docs = getDocsByCategory(k);
+          const grid = document.getElementById(cfg.gridId);
+          grid.innerHTML = '';
+          if (!docs.length) {
+            const ph = document.createElement('div'); ph.className = 'doc-card placeholder-card';
+            ph.innerHTML = `<div style="font-size:2rem;opacity:0.5;">${cfg.placeholderEmoji}</div><div>${i18n[currentLang].placeholderText}</div>`;
+            grid.appendChild(ph);
+          } else docs.forEach(d => grid.appendChild(createDocCard(d, false)));
+          document.getElementById(cfg.countId).textContent = `${docs.length} ${i18n[currentLang].docCountUnit}`;
+        }
+      }
+      function showDocDetail(doc) {
+        const cfg = categoryConfig[doc.category];
+        document.getElementById('docDetailCategory').textContent = cfg.emoji + ' ' + i18n[currentLang][cfg.nameKey];
+        document.getElementById('docDetailCategory').className = 'doc-detail-category ' + cfg.tagClass;
+        document.getElementById('docDetailTitle').textContent = getDocField(doc, 'title');
+        document.getElementById('docDetailSummary').textContent = getDocField(doc, 'summary');
+        document.getElementById('docDetailContent').textContent = getDocField(doc, 'content');
+        const tagsDiv = document.getElementById('docDetailTags'); tagsDiv.innerHTML = '';
+        getDocTags(doc).forEach(t => { const s = document.createElement('span'); s.className='tag-pill'; s.textContent='#'+t; tagsDiv.appendChild(s); });
+        const img = document.getElementById('docDetailImage');
+        if (doc.image) { img.src = IMAGE_FOLDER + doc.image; img.style.display = 'block'; } else img.style.display = 'none';
+        document.body.classList.add('doc-view');
+      }
+      async function applyLanguage(lang) {
+        currentLang = lang;
+        document.title = i18n[lang].siteTitle;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (i18n[lang][key]) {
+            if (el.hasAttribute('data-i18n-html')) el.innerHTML = i18n[lang][key];
+            else el.textContent = i18n[lang][key];
+          }
+        });
+        renderLangSwitcher();
+        await Promise.all(documents.map(translateDocFields));
+        if (document.body.classList.contains('doc-view')) {
+          const urlParams = new URLSearchParams(window.location.search);
+          const docId = urlParams.get('doc');
+          if (docId) {
+            const doc = documents.find(d => d.id === docId);
+            if (doc) showDocDetail(doc);
+          }
+        } else renderAllDocs();
+        updateBackLink();
+      }
+      function renderLangSwitcher() {
+        const container = document.getElementById('langSwitcher');
+        container.innerHTML = '';
+        languages.forEach(l => {
+          const btn = document.createElement('button');
+          btn.className = 'lang-btn' + (l.code === currentLang ? ' active' : '');
+          btn.dataset.lang = l.code; btn.textContent = l.name;
+          btn.addEventListener('click', () => applyLanguage(l.code));
+          container.appendChild(btn);
+        });
+      }
+
+      // 修复返回按钮
+      function updateBackLink() {
+        const backLink = document.getElementById('backToListLink');
+        if (backLink) {
+          backLink.href = window.location.pathname + '?lang=' + currentLang;
+          backLink.onclick = function(e) {
+            e.preventDefault();
+            window.location.href = this.href;
+          };
+        }
+      }
+
+      const panelToggle = document.getElementById('panelToggle');
+      if (panelToggle) {
+        panelToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          panelExpanded = !panelExpanded;
+          document.body.classList.toggle('panel-expanded', panelExpanded);
+        });
+      }
+      document.addEventListener('click', function(e) {
+        if (window.innerWidth <= 768 && panelExpanded) {
+          const panel = document.getElementById('leftPanel');
+          if (panel && !panel.contains(e.target) && e.target !== panelToggle) {
+            panelExpanded = false;
+            document.body.classList.remove('panel-expanded');
+          }
+        }
+      });
+
+      window.scrollToTop = () => window.scrollTo({ top:0, behavior:'smooth' });
+      document.querySelectorAll('.sidebar-nav a').forEach(a => {
+        a.addEventListener('click', function(e) {
+          const id = this.getAttribute('href')?.substring(1);
+          if (id) { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior:'smooth' }); }
+        });
+      });
+
+      async function init() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const docId = urlParams.get('doc');
+        const langParam = urlParams.get('lang') || 'zh';
+        await applyLanguage(langParam);
+        if (docId) {
+          const doc = documents.find(d => d.id === docId);
+          if (doc) {
+            await translateDocFields(doc);
+            showDocDetail(doc);
+          } else document.body.classList.remove('doc-view');
+        } else document.body.classList.remove('doc-view');
+        updateBackLink();
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
+  </script>
+</body>
+</html>
